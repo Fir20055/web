@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> للكهرباء والشبكات والكاميرات - حلول ذكية متكاملة</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --purple-dark: #0f0826;
+            --purple-main: #241442;
+            --electric-blue: #00e5ff;
+            --electric-blue-hover: #00b3cc;
+            --gold: #ffcf4b;
+            --text-white: #ffffff;
+            --text-muted: #ffffff;
+            /* تعديل اللون الرمادي الباهت إلى الأبيض الصافي */
+            --glass-bg: rgba(25, 15, 50, 0.45);
+            --glass-border: rgba(0, 229, 255, 0.15);
+            --card-glow: rgba(0, 229, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--purple-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* لضمان أن جميع النصوص الفرعية والفقرات تظهر باللون الأبيض الواضح فوق الخلفية الغامقة */
+        p,
+        .text-muted {
+            color: #ffffff !important;
+        }
+
+        /* Background Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            background: radial-gradient(circle at center, #1b0d3a 0%, #080314 100%);
+        }
+
+        .gradient-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: linear-gradient(135deg, rgba(36, 20, 66, 0.3) 0%, rgba(0, 229, 255, 0.03) 100%);
+            pointer-events: none;
+        }
+
+        /* Utility Styles & Animations */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 229, 255, 0.4);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px var(--card-glow);
+        }
+
+        .text-gradient {
+            background: linear-gradient(90deg, #ffffff 0%, var(--electric-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gold {
+            color: var(--gold);
+        }
+
+        .btn-custom-primary {
+            background: linear-gradient(90deg, #7b2cbf 0%, var(--electric-blue) 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-custom-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.6);
+            color: white;
+        }
+
+        .btn-custom-secondary {
+            background: transparent;
+            color: var(--electric-blue);
+            border: 2px solid var(--electric-blue);
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom-secondary:hover {
+            background: rgba(0, 229, 255, 0.1);
+            color: #fff;
+            border-color: #fff;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Section Settings */
+        section {
+            padding: 100px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--electric-blue));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(15, 8, 38, 0.7) !important;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+            padding: 15px 0;
+        }
+
+        .navbar.scrolled {
+            background: var(--purple-dark) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 10px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand i {
+            color: var(--electric-blue);
+            filter: drop-shadow(0 0 5px var(--electric-blue));
+        }
+
+        .nav-link {
+            color: var(--text-white) !important;
+            font-weight: 600;
+            margin: 0 8px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--electric-blue) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--electric-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: var(--text-white) !important;
+            /* تعديل هنا ليصبح الأبيض صريح وواضح */
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* About Section */
+        .about-img-container {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+        }
+
+        .about-img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: brightness(0.85);
+        }
+
+        .about-fact {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .about-fact i {
+            font-size: 1.5rem;
+            color: var(--gold);
+            background: rgba(255, 207, 75, 0.1);
+            padding: 12px;
+            border-radius: 50%;
+        }
+
+        /* Services Section */
+        .service-icon {
+            font-size: 2.8rem;
+            color: var(--electric-blue);
+            margin-bottom: 20px;
+            display: inline-block;
+            filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.4));
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Why Us Section */
+        .why-us-card {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .why-us-card i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        /* Stats Section */
+        .stats-bg {
+            background: linear-gradient(90deg, rgba(15, 8, 38, 0.9) 0%, rgba(36, 20, 66, 0.9) 100%);
+            border-top: 1px solid var(--glass-border);
+            /* إصلاح وتوضيح الإطار العلوي والسفلي */
+            border-bottom: 1px solid var(--glass-border);
+            padding: 60px 0;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--electric-blue);
+            margin-bottom: 5px;
+            text-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+        }
+
+        .stat-title {
+            font-size: 1.1rem;
+            color: var(--text-white);
+            font-weight: 600;
+        }
+
+        /* Projects Section */
+        .portfolio-item {
+            overflow: hidden;
+            position: relative;
+            border-radius: 16px;
+            height: 280px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(15, 8, 38, 0.95), rgba(0, 229, 255, 0.4));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        /* Testimonials Section */
+
+
+
+        /* Contact Section */
+        .contact-info-box {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info-box i {
+            font-size: 1.8rem;
+            color: var(--electric-blue);
+            background: rgba(0, 229, 255, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* إصلاح الفراغ الزائد في الكلاس وتعديل نصوص الحقول والـ placeholders لتصبح ناصعة البياض وواضحة */
+        .contact-form input,
+        .contact-form textarea {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 14px;
+            color: #ffffff !important;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.75) !important;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--electric-blue);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+            color: #fff;
+            outline: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #070312;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.95rem;
+            color: #ffffff !important;
+            /* تحويل لون خط الفوتر إلى الأبيض الناصع */
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-socials a {
+            color: var(--text-white);
+            background: rgba(255, 255, 255, 0.05);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-socials a:hover {
+            background: var(--electric-blue);
+            color: var(--purple-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px var(--electric-blue);
+        }
+
+        /* Scroll Animation Utilities */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 991.98px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Interactive Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="gradient-overlay"></div>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#hero">
+                <i class="fa-solid disintegration fa-bolt-lightning"></i>
+                <span>حمود للكهرباء والتحكم الالي</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#hero">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">من نحن</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">خدماتنا</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#why-us">لماذا نحن</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">مشاريعنا</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">تواصل معنا</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="text-gradient">حمود للكهرباء والتحكم الالي </h1>
+                <p>تأسيس وتوريد وصيانة البنية التحتية الذكية والأنظمة الأمنية والشبكات والحلول الكهربائية المتكاملة وفق
+                    أعلى المعايير الهندسية العالمية والمواصفات الحديثة.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-custom-primary">اطلب عرض سعر <i
+                            class="fa-solid fa-file-invoice-dollar me-2"></i></a>
+                    <a href="https://wa.me/00966555962157" target="_blank" class="btn btn-custom-secondary">تواصل معنا
+                        مباشر <i class="fa-brands fa-whatsapp me-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (من نحن) -->
+    <section id="about" class="reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>من نحن</h2>
+                <p class="text-muted">خبرة ميدانية وعمل جماعي احترافي متكامل لبناء وتأمين مستقبلكم الذكي والآمن</p>
+            </div>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <h3 class="mb-4 text-gradient">حمود للكهرباء والتحكم الآلي</h3>
+                        <p class="text-muted leading-relaxed mb-4">
+                            نحن نقدم خدمات متخصصة ورائدة في مجالات الأعمال الكهربائية المتطورة، تصميم وتنفيذ شبكات
+                            الاتصالات، تركيب وتكوين أنظمة المراقبة الأمنية والتحكم الذكي بالمنازل والمنشآت. بإشراف مباشر
+                            وخبرة ميدانية تمتد لأكثر من 40 عاماً من العمل الجاد، نجحنا في بناء سجل حافل ومتميز من
+                            المشاريع السكنية والتجارية والصناعية.
+                        </p>
+                        <p class="text-muted leading-relaxed mb-4">
+                            <strong class="text-white">رؤيتنا:</strong> أن نكون الخيار الأول في المنطقة من خلال تقديم
+                            حلول تكنولوجية وعملية تعزز كفاءة استهلاك الطاقة، ترفع مستوى الأمان، وتوفر الراحة الكاملة
+                            للعملاء عبر أنظمة الأتمتة المتقدمة.
+                        </p>
+                        <div class="mt-4">
+                            <div class="about-fact">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <div>
+                                    <h6 class="mb-0 text-white font-bold">أعلى درجات الأمان والسلامة</h6>
+                                    <small class="text-muted">تطبيق صارم لكافة معايير البناء والسلامة المعتمدة في كل
+                                        مشروع.</small>
+                                </div>
+                            </div>
+                            <div class="about-fact">
+                                <i class="fa-solid fa-user-gear"></i>
+                                <div>
+                                    <h6 class="mb-0 text-white font-bold">إشراف هندسي وفريق عمل ميداني محترف</h6>
+                                    <small class="text-muted">بقيادة المهندس حمود ومعاونة نخبة من الفنيين والعمال
+                                        الماهرين .</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="about-img-container glass-card p-2">
+                            <!-- SVG Simulated Dark Technical Image to keep code clean and absolute without missing assets -->
+                            <svg viewBox="0 0 600 400"
+                                style="background:#130b2b; width:100%; height:auto; border-radius:12px;">
+                                <defs>
+                                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00e5ff;stop-opacity:0.2" />
+                                        <stop offset="100%" style="stop-color:#7b2cbf;stop-opacity:0.2" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="600" height="400" fill="url(#grad1)" />
+                                <circle cx="300" cy="200" r="80" stroke="#00e5ff" stroke-width="2" fill="none"
+                                    opacity="0.4" />
+                                <circle cx="300" cy="200" r="120" stroke="#7b2cbf" stroke-width="1" fill="none"
+                                    opacity="0.3" stroke-dasharray="5,5" />
+                                <path d="M 150,100 L 250,200 L 350,150 L 450,300" stroke="#00e5ff" stroke-width="2"
+                                    fill="none" opacity="0.6" />
+                                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff"
+                                    font-size="24" font-weight="bold" font-family="Cairo">أحدث التقنيات والأنظمة
+                                    العالمية</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Services Section (خدماتنا) -->
+    <section id="services" class="reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>خدماتنا الاحترافية</h2>
+                <p class="text-muted"> خدمات شاملة مصممة خصيصاً لتلبية طموحاتكم واحتياجات منشآتكم</p>
+            </div>
+            <div class="row g-4">
+                <!-- Service 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100 text-center">
+                        <div class="service-icon"><i class="fa-solid fa-plug-circle-bolt"></i></div>
+                        <h4 class="mb-3 text-white">التمديدات الكهربائية</h4>
+                        <p class="text-muted">تأسيس وتشطيب الشبكات الكهربائية للمباني والفلل والمصانع وفق مخططات هندسية
+                            دقيقة وأعلى معايير السلامة والأمان الحالية.</p>
+                        <a href="#contact" class="btn btn-sm btn-custom-secondary mt-3">طلب الخدمة</a>
+                    </div>
+                </div>
+                <!-- Service 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100 text-center">
+                        <div class="service-icon"><i class="fa-solid fa-video"></i></div>
+                        <h4 class="mb-3 text-white">كاميرات المراقبة</h4>
+                        <p class="text-muted">توريد وتركيب أحدث أنظمة المراقبة الأمنية وكاميرات IP فائقة الدقة والوضوح
+                            (4K) مع إمكانية الربط بالشبكة والمتابعة عبر الجوال.</p>
+                        <a href="#contact" class="btn btn-sm btn-custom-secondary mt-3">طلب الخدمة</a>
+                    </div>
+                </div>
+                <!-- Service 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100 text-center">
+                        <div class="service-icon"><i class="fa-solid fa-network-wired"></i></div>
+                        <h4 class="mb-3 text-white">أنظمة الشبكات الاتصالات</h4>
+                        <p class="text-muted">هندسة وبناء البنية التحتية لشبكات الإنترنت الداخلي والخارجي، تمديد ألياف
+                            ضوئية، تركيب السيرفرات وإعداد السنترالات والـ Switches.</p>
+                        <a href="#contact" class="btn btn-sm btn-custom-secondary mt-3">طلب الخدمة</a>
+                    </div>
+                </div>
+                <!-- Service 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100 text-center">
+                        <div class="service-icon"><i class="fa-solid fa-bell-exclamation"></i></div>
+                        <h4 class="mb-3 text-white">أنظمة الإنذار المبكر</h4>
+                        <p class="text-muted">تركيب وتجهيز أنظمة إنذار الحريق والسرقة الذكية والربط الفوري التلقائي مع
+                            لوحات التحكم والاتصال السريع لضمان منشأة آمنة تماماً.</p>
+                        <a href="#contact" class="btn btn-sm btn-custom-secondary mt-3">طلب الخدمة</a>
+                    </div>
+                </div>
+                <!-- Service 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100 text-center">
+                        <div class="service-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                        <h4 class="mb-3 text-white">الصيانة الدورية والطارئة</h4>
+                        <p class="text-muted">عقود صيانة دورية للمؤسسات والشركات، وفرق طوارئ مجهزة على مدار الساعة
+                            لمعالجة الأعطال الكهربائية ومشاكل الشبكات المفاجئة.</p>
+                        <a href="#contact" class="btn btn-sm btn-custom-secondary mt-3">طلب الخدمة</a>
+                    </div>
+                </div>
+                <!-- Service 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100 text-center">
+                        <div class="service-icon"><i class="fa-solid fa-house-laptop"></i></div>
+                        <h4 class="mb-3 text-white">المنازل والمنشآت الذكية</h4>
+                        <p class="text-muted">تحويل منزلك بالكامل إلى نظام ذكي (Smart Home) للتحكم بالإضاءة، التكييف،
+                            الستائر، والأجهزة الكهربائية بلمسة زر أو بالصوت عن بعد.</p>
+                        <a href="#contact" class="btn btn-sm btn-custom-secondary mt-3">طلب الخدمة</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section (لماذا نحن) -->
+    <section id="why-us" class="reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>لماذا تختارنا</h2>
+                <p class="text-muted">مزايا استثنائية جعلتنا رواداً ومحط ثقة عملائنا الأوفياء</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 col-lg-2">
+                    <div class="glass-card why-us-card h-100">
+                        <i class="fa-solid fa-award"></i>
+                        <h6 class="text-white mt-2">الخبرة الطويلة</h6>
+                        <p class="text-muted small mb-0">أكثر من 40 سنة من النجاح الميداني.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <div class="glass-card why-us-card h-100">
+                        <i class="fa-solid fa-gem"></i>
+                        <h6 class="text-white mt-2">الجودة الفائقة</h6>
+                        <p class="text-muted small mb-0">استخدام خامات وأجهزة أصلية معتمدة.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <div class="glass-card why-us-card h-100">
+                        <i class="fa-solid fa-tags"></i>
+                        <h6 class="text-white mt-2">أسعار منافسة</h6>
+                        <p class="text-muted small mb-0">توازن مثالي بين جودة العمل والسعر المدروس.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <div class="glass-card why-us-card h-100">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <h6 class="text-white mt-2">سرعة التنفيذ</h6>
+                        <p class="text-muted small mb-0">التزام دقيق وصارم بالخطط الزمنية المتفق عليها.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-lg-2">
+                    <div class="glass-card why-us-card h-100">
+                        <i class="fa-solid fa-headset"></i>
+                        <h6 class="text-white mt-2">دعم فني متواصل</h6>
+                        <p class="text-muted small mb-0">فريق متكامل مستعد للإجابة على استفساراتكم.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section (الإحصائيات) -->
+    <div class="stats-bg">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-6 col-lg-3">
+                    <div class="stat-box">
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-title">+ مشروع ناجح</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-box">
+                        <div class="stat-number" data-target="1000">0</div>
+                        <div class="stat-title">+ عميل سعيد</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-box">
+                        <div class="stat-number" data-target="40">0</div>
+                        <div class="stat-title">+ سنة خبرة</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-box">
+                        <div class="stat-number" data-target="24">0</div>
+                        <div class="stat-title">ساعة دعم فني مستمر</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Section (المشاريع) -->
+    <section id="projects" class="reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>معرض مشاريعنا المتميزة</h2>
+                <p class="text-muted">مقتطفات من مسيرتنا المليئة بالإنجازات الدقيقة والعمل المتكامل</p>
+            </div>
+            <div class="row g-4">
+                <!-- Project 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item">
+                        <svg class="portfolio-img" viewBox="0 0 400 300" style="background:#1a103c;">
+                            <rect width="100%" height="100%" fill="#1a103c" />
+                            <path d="M50 150 Q 100 100 150 150 T 250 150 T 350 150" stroke="#00e5ff" stroke-width="2"
+                                fill="none" opacity="0.3" />
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#5a4d8c"
+                                font-size="20" font-family="Cairo">أعمال كهربائية للمجمعات</text>
+                        </svg>
+                        <div class="portfolio-overlay">
+                            <h5 class="text-white">مشروع تمديد مجمع سكني فاخر</h5>
+                            <p class="text-muted small">تنفيذ البنية التحتية والشبكة الكهربائية واللوحات الرئيسية
+                                المتكاملة.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item">
+                        <svg class="portfolio-img" viewBox="0 0 400 300" style="background:#150d30;">
+                            <rect width="100%" height="100%" fill="#150d30" />
+                            <circle cx="200" cy="150" r="40" stroke="#ffcf4b" stroke-width="2" fill="none"
+                                opacity="0.3" />
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#5a4d8c"
+                                font-size="20" font-family="Cairo">أنظمة مراقبة متكاملة</text>
+                        </svg>
+                        <div class="portfolio-overlay">
+                            <h5 class="text-white">تأمين وتجهيز مراقبة لشركة كبرى</h5>
+                            <p class="text-muted small">تركيب أكثر من 120 كاميرا IP بدقة 4K مع نظام خوادم مركزي وغرفة
+                                تحكم.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item">
+                        <svg class="portfolio-img" viewBox="0 0 400 300" style="background:#1d1245;">
+                            <rect width="100%" height="100%" fill="#1d1245" />
+                            <line x1="50" y1="50" x2="350" y2="250" stroke="#00e5ff" stroke-width="1" opacity="0.2" />
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#5a4d8c"
+                                font-size="20" font-family="Cairo">هيكلة وتأسيس الشبكات</text>
+                        </svg>
+                        <div class="portfolio-overlay">
+                            <h5 class="text-white">هيكلة وتأسيس شبكة مركز تجاري</h5>
+                            <p class="text-muted small">ربط الألياف الضوئية وتجهيز وتوزيع شبكات الإنترنت والاتصال
+                                الداخلي عالي السرعة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Contact Section (التواصل معنا) -->
+    <section id="contact" class="reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>تواصل معنا الآن</h2>
+                <p class="text-muted">لا تتردد في الاستفسار أو طلب معاينة لمشروعك</p>
+            </div>
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <div class="glass-card contact-info-box">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <div>
+                            <h6 class="mb-1 text-white">اتصل بنا مباشرة</h6>
+                            <p class="mb-0 text-muted" dir="ltr">+966 555962157</p>
+                        </div>
+                    </div>
+                    <div class="glass-card contact-info-box">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                        <div>
+                            <h6 class="mb-1 text-white">البريد الإلكتروني</h6>
+                            <p class="mb-0 text-muted">info@wael-systems.com</p>
+                        </div>
+                    </div>
+                    <div class="glass-card contact-info-box">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h6 class="mb-1 text-white">المقر الرئيسي ومناطق الخدمة</h6>
+                            <p class="mb-0 text-muted">المملكة العربية السعودية، مكة المكرمة / جدة</p>
+                        </div>
+                    </div>
+                    <div class="glass-card contact-info-box">
+                        <i class="fa-brands fa-whatsapp text-success" style="background: rgba(40,167,69,0.15);"></i>
+                        <div>
+                            <h6 class="mb-1 text-white">الواتساب السريع</h6>
+                            <p class="mb-0 text-muted"><a href="https://wa.me/966555962157" target="_blank"
+                                    class="text-success text-decoration-none">اضغط هنا لبدء محادثة فورية</a></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="glass-card p-4">
+                        <form class="contact-form"
+                            onsubmit="event.preventDefault(); alert('تم إرسال رسالتك بنجاح! سيتواصل معك المهندس حمود في أقرب وقت ممكن.'); this.reset();">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="الاسم الكامل" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="tel" class="form-control" placeholder="رقم الجوال" required>
+                                </div>
+                            </div>
+                            <input type="email" class="form-control" placeholder="البريد الإلكتروني">
+                            <input type="text" class="form-control"
+                                placeholder="نوع الخدمة المطلوبة (كهرباء، شبكات، كاميرات...)">
+                            <textarea class="form-control" rows="5" placeholder="اكتب تفاصيل مشروعك أو استفسارك هنا..."
+                                required></textarea>
+                            <button type="submit" class="btn btn-custom-primary w-100 py-3">إرسال الرسالة الآن <i
+                                    class="fa-solid fa-paper-plane me-2"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">جميع الحقوق محفوظة &copy; حمود للكهرباء </p>
+                </div>
+                <div class="col-md-6 d-flex justify-content-center justify-content-md-end">
+                    <div class="footer-socials">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle with Popper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript Custom Logic for Interactive Canvas and Animations -->
+    <script>
+        // ----------------------------------------------------
+        // 1. Canvas Background with Animated Multi-color Particles & Lines
+        // ----------------------------------------------------
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let particlesArray = [];
+        const colors = ['#00e5ff', '#7b2cbf', '#ffffff', '#241442'];
+
+        // Mouse coordinates
+        let mouse = {
+            x: null,
+            y: null,
+            radius: 150
+        };
+
+        window.addEventListener('mousemove', function (event) {
+            mouse.x = event.x;
+            mouse.y = event.y;
+        });
+
+        window.addEventListener('mouseout', function () {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        // Set & resize canvas size
+        function setCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        setCanvasSize();
+        window.addEventListener('resize', setCanvasSize);
+
+        // Particle Constructor
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = (Math.random() * 1) - 0.5;
+                this.speedY = (Math.random() * 1) - 0.5;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                // Bounce off boundaries
+                if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+                if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+
+                // Mouse interaction effect
+                if (mouse.x != null && mouse.y != null) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < mouse.radius) {
+                        let forceDirectionX = dx / distance;
+                        let forceDirectionY = dy / distance;
+                        let force = (mouse.radius - distance) / mouse.radius;
+                        let directionX = forceDirectionX * force * 2;
+                        let directionY = forceDirectionY * force * 2;
+                        this.x -= directionX;
+                        this.y -= directionY;
+                    }
+                }
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // Initialize particles
+        function initParticles() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.width * canvas.height) / 9000;
+            numberOfParticles = Math.min(numberOfParticles, 120); // cap for performance
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+        initParticles();
+        window.addEventListener('resize', initParticles);
+
+        // Connect lines between particles
+        function connectParticles() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let dx = particlesArray[a].x - particlesArray[b].x;
+                    let dy = particlesArray[a].y - particlesArray[b].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 120) {
+                        opacityValue = 1 - (distance / 120);
+                        // Create a gradient line between particle colors
+                        let gradient = ctx.createLinearGradient(particlesArray[a].x, particlesArray[a].y, particlesArray[b].x, particlesArray[b].y);
+                        gradient.addColorStop(0, particlesArray[a].color);
+                        gradient.addColorStop(1, particlesArray[b].color);
+
+                        ctx.strokeStyle = `rgba(0, 229, 255, ${opacityValue * 0.15})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // Animation loop
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            connectParticles();
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+
+        // ----------------------------------------------------
+        // 2. Navbar Scrolling Effects
+        // ----------------------------------------------------
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ----------------------------------------------------
+        // 3. Scroll Reveal & Active Navigation Management
+        // ----------------------------------------------------
+        const reveals = document.querySelectorAll('.reveal');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+
+        function handleScrollEffects() {
+            let currentSectionId = 'hero';
+
+            // Reveal sections on scroll
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveal.getBoundingClientRect().top;
+                const elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+
+            // Track active section for navbar highlight
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 200)) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', handleScrollEffects);
+        // Trigger once initially to show elements already in viewport
+        handleScrollEffects();
+
+        // ----------------------------------------------------
+        // 4. Counter Animation logic
+        // ----------------------------------------------------
+        const statsSection = document.querySelector('.stats-bg');
+        const counters = document.querySelectorAll('.stat-number');
+        let counterActivated = false;
+
+        function startCounters() {
+            counters.forEach(counter => {
+                counter.innerText = '0';
+                const updateCounter = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const c = +counter.innerText;
+                    const increment = target / 40; // speed control
+
+                    if (c < target) {
+                        counter.innerText = `${Math.ceil(c + increment)}`;
+                        setTimeout(updateCounter, 25);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!statsSection) return;
+            const sectionTop = statsSection.getBoundingClientRect().top;
+            const windowHeight = window.innerHeight;
+
+            if (sectionTop < windowHeight - 50 && !counterActivated) {
+                startCounters();
+                counterActivated = true;
+            }
+        });
+    </script>
+</body>
+
+</html>
